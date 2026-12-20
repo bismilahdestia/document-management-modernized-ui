@@ -86,7 +86,7 @@ svg{flex:none}
 
 /* ===== Tata letak desktop: pratinjau kiri, panel kanan ===== */
 .layout{
-  display:grid;grid-template-columns:minmax(460px,5fr) minmax(540px,6fr);
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);
   gap:28px;align-items:start;
   max-width:1560px;margin:0 auto;padding:28px;
 }
@@ -192,7 +192,7 @@ svg{flex:none}
 
 /* ===== Kolom isian ===== */
 input[type="text"],select,textarea{
-  width:100%;background:#fff;color:var(--text);
+  width:100%;min-width:0;background:#fff;color:var(--text);
   border:1px solid var(--border-strong);border-radius:10px;font-size:13.5px;
   transition:border-color .15s,box-shadow .15s;
 }
@@ -292,8 +292,21 @@ td.empty-cell .empty-note{padding-top:16px}
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* ===== Layar lebih kecil: tumpuk, tanpa geser menyamping ===== */
-@media (max-width:1120px){
+/* ===== Lebar menengah, termasuk mode desktop di HP =====
+   Mode desktop browser HP (Chrome/Firefox/Safari) memakai lebar viewport
+   sekitar 980px, jadi tata letak 2 kolom harus tetap aktif di lebar itu —
+   hanya jarak dan padding yang dirapatkan supaya kedua kolom muat. */
+@media (max-width:1180px){
+  .layout{padding:20px;gap:20px}
+  .topbar{padding:10px 20px}
+  .paper{padding:52px 38px 30px}
+  .card-head{padding:14px 18px}
+  .card-body{padding:6px 18px 20px}
+  .info-row{grid-template-columns:132px 16px minmax(0,1fr)}
+  .letter-head{grid-template-columns:78px 14px minmax(0,1fr)}
+}
+/* ===== Layar kecil (HP mode biasa): tumpuk, tanpa geser menyamping ===== */
+@media (max-width:900px){
   .layout{grid-template-columns:1fr;padding:20px;gap:20px}
   .paper-wrap{position:static}
   .paper{min-height:0;padding:52px 40px 30px}
