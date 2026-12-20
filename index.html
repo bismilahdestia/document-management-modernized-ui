@@ -8,216 +8,361 @@
 <title>Dokumen — Sistem Pengelolaan Dokumen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F5F7FA; --card:#FFFFFF; --blue:#2563EB; --blue-dark:#1D4ED8; --navy:#163A5F;
-  --text:#1E293B; --muted:#64748B; --border:#E2E8F0; --border-strong:#CBD5E1;
+  --bg:#EEF2F7; --card:#FFFFFF; --blue:#2563EB; --blue-dark:#1D4ED8; --navy:#163A5F;
+  --text:#1E293B; --muted:#64748B; --faint:#94A3B8;
+  --border:#E2E8F0; --border-strong:#CBD5E1; --row-line:#EEF2F7;
   --success:#16A34A; --warning:#D97706; --danger:#DC2626;
-  --head-bg:#EFF4FB; --radius:10px;
-  --shadow:0 1px 2px rgba(22,58,95,.06),0 4px 16px rgba(22,58,95,.05);
+  --tint:#EFF6FF; --tint-2:#F8FAFC; --radius:16px;
+  --shadow:0 1px 2px rgba(22,58,95,.05),0 10px 30px rgba(22,58,95,.06);
+  --shadow-paper:0 1px 2px rgba(22,58,95,.06),0 24px 60px rgba(22,58,95,.14);
+  --paper-font:14.5px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
-  margin:0;background:var(--bg);color:var(--text);
+  margin:0;color:var(--text);
+  background:
+    radial-gradient(900px 420px at 12% -80px,rgba(37,99,235,.10),transparent 60%),
+    radial-gradient(800px 400px at 95% -60px,rgba(22,58,95,.08),transparent 60%),
+    var(--bg);
   font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   font-size:14.5px;line-height:1.55;-webkit-font-smoothing:antialiased;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
-button,input{font:inherit}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+svg{flex:none}
 
-/* ===== Bilah atas (sama seperti aslinya: judul kiri, aksi kanan) ===== */
+/* ===== Bilah atas ===== */
 .topbar{
-  position:sticky;top:0;z-index:20;min-height:60px;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:10px 24px;background:var(--card);border-bottom:1px solid var(--border);
-  box-shadow:0 1px 2px rgba(22,58,95,.04);
+  position:sticky;top:0;z-index:30;min-height:66px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:10px 28px;
+  background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
 }
-.topbar h1{margin:0;font-size:17px;font-weight:600;color:var(--navy);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-.topbar h1 svg{color:var(--blue);flex:none}
-.top-actions{display:flex;gap:8px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand-mark{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(140deg,var(--navy),var(--blue));
+  box-shadow:0 8px 20px rgba(37,99,235,.30);
+}
+.brand h1{margin:0;font-size:17.5px;font-weight:700;color:var(--navy);letter-spacing:-.02em;line-height:1.2}
+.brand p{margin:1px 0 0;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.top-actions{display:flex;gap:9px;flex-wrap:wrap;margin-left:auto}
 .btn{
-  display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:7px 14px;
-  border:1px solid var(--border-strong);border-radius:8px;background:var(--card);
-  color:var(--text);font-size:13.5px;font-weight:500;cursor:pointer;
-  transition:background .15s,border-color .15s,color .15s;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 15px;
+  border:1px solid var(--border-strong);border-radius:11px;background:var(--card);
+  color:var(--text);font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;
+  transition:background .15s,border-color .15s,box-shadow .15s,transform .15s;
 }
-.btn:hover{background:#F1F5F9}
-.btn svg{flex:none}
+.btn:hover{background:var(--tint-2);border-color:var(--faint)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{
+  background:linear-gradient(140deg,var(--blue),var(--blue-dark));border-color:transparent;color:#fff;
+  box-shadow:0 8px 20px rgba(37,99,235,.28);
+}
+.btn-primary:hover{background:linear-gradient(140deg,var(--blue-dark),var(--navy));border-color:transparent}
 .btn-danger{color:var(--danger);border-color:#FECACA}
 .btn-danger:hover{background:#FEF2F2;border-color:#FCA5A5}
+.btn-sm{min-height:34px;padding:6px 12px;font-size:13px;border-radius:9px}
 
-/* ===== Tata letak utama: pratinjau kiri, panel kanan ===== */
+/* ===== Lencana ===== */
+.badge{
+  display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:999px;
+  font-size:12.5px;font-weight:600;line-height:1.5;border:1px solid transparent;
+}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.badge-draft{background:#FEF3C7;color:#92400E;border-color:#FDE68A}
+.badge-normal{background:var(--tint);color:var(--blue-dark);border-color:#BFDBFE}
+.badge-plain{background:#F1F5F9;color:var(--text);border-color:var(--border)}
+.badge-plain::before{background:var(--faint)}
+.badge-mini{padding:1px 9px;font-size:11.5px}
+.badge-count{background:var(--tint);color:var(--blue-dark);border-color:#BFDBFE}
+.badge-count::before{content:none}
+
+/* ===== Tata letak desktop: pratinjau kiri, panel kanan ===== */
 .layout{
-  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);
-  gap:24px;align-items:start;
-  max-width:1520px;margin:0 auto;padding:24px;
+  display:grid;grid-template-columns:minmax(460px,5fr) minmax(540px,6fr);
+  gap:28px;align-items:start;
+  max-width:1560px;margin:0 auto;padding:28px;
 }
 
-/* ===== Pratinjau dokumen (kertas) ===== */
-.paper-wrap{position:sticky;top:84px}
-.paper{
-  background:#fff;border:1px solid var(--border);border-radius:8px;
-  box-shadow:0 1px 2px rgba(22,58,95,.06),0 16px 40px rgba(22,58,95,.08);
-  padding:64px 56px 72px;min-height:calc(100vh - 132px);
-  font-family:Georgia,"Times New Roman",serif;font-size:14.5px;line-height:1.75;color:#111827;
+/* ===== Pratinjau dokumen ===== */
+.paper-wrap{position:sticky;top:94px;min-width:0}
+.preview-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:0 2px 12px;
 }
-.letter-head{display:grid;grid-template-columns:84px 16px minmax(0,1fr);row-gap:6px}
+.preview-bar .pv-title{font-size:13px;font-weight:700;color:var(--navy);letter-spacing:.02em;display:flex;align-items:center;gap:9px}
+.zoom{display:flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:3px;box-shadow:0 1px 2px rgba(22,58,95,.05)}
+.zoom button{
+  width:30px;height:28px;border:0;border-radius:7px;background:transparent;color:var(--muted);
+  font-size:16px;font-weight:600;cursor:pointer;display:grid;place-items:center;line-height:1;
+}
+.zoom button:hover{background:var(--tint);color:var(--blue-dark)}
+.zoom .zoom-val{min-width:46px;text-align:center;font-size:12.5px;font-weight:600;color:var(--muted)}
+.paper{
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
+  background:#fff;border:1px solid var(--border);border-radius:14px;
+  box-shadow:var(--shadow-paper);
+  padding:64px 58px 34px;min-height:calc(100vh - 168px);
+  font-family:Georgia,"Times New Roman",serif;font-size:var(--paper-font);line-height:1.78;color:#111827;
+}
+.paper::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:5px;
+  background:linear-gradient(90deg,var(--navy),var(--blue) 55%,#38BDF8);
+}
+.stamp{
+  position:absolute;top:26px;right:30px;transform:rotate(6deg);
+  font-family:"Inter",sans-serif;font-size:11px;font-weight:800;letter-spacing:.18em;
+  color:var(--warning);border:2px solid #F59E0B;border-radius:7px;padding:3px 10px 3px 12px;
+  background:rgba(254,243,199,.55);
+}
+.letter-head{display:grid;grid-template-columns:88px 16px minmax(0,1fr);row-gap:7px}
 .letter-head .k{white-space:nowrap}
 .letter-head .v{overflow-wrap:anywhere}
 .letter-head .sub{display:block;padding-left:20px;text-indent:-20px}
 .letter-head .sub + .sub{margin-top:2px}
 .letter-head .bold{font-weight:700}
-.letter-date{margin:40px 0 0}
-.letter-sign{margin:88px 0 0}
-.letter-cc{margin:20px 0 0}
+.letter-date{margin:42px 0 0}
+.letter-sign{margin:92px 0 0}
+.letter-cc{margin:22px 0 0}
 .letter-cc .cc-title{font-weight:700;text-decoration:underline}
+.paper-foot{
+  margin-top:auto;padding-top:16px;border-top:1px solid var(--border);
+  font-family:"Inter",sans-serif;font-size:11.5px;color:var(--faint);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.paper-foot .pf-lampiran{font-weight:600;color:var(--muted)}
 
-/* ===== Kartu bagian di panel kanan ===== */
-.panel{display:flex;flex-direction:column;gap:16px;min-width:0}
+/* ===== Kartu panel kanan ===== */
+.panel{display:flex;flex-direction:column;gap:18px;min-width:0}
 .card{
   background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
   box-shadow:var(--shadow);overflow:hidden;
 }
 .card-head{
-  width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:14px 20px;background:var(--head-bg);border:0;border-bottom:1px solid var(--border);
-  cursor:pointer;text-align:left;min-height:50px;
+  width:100%;display:flex;align-items:center;gap:13px;
+  padding:16px 22px;background:var(--card);border:0;border-bottom:1px solid var(--row-line);
+  cursor:pointer;text-align:left;min-height:66px;color:var(--text);
+  transition:background .15s;
 }
-.card-head:hover{background:#E6EEF9}
-.card-head h2{margin:0;font-size:15px;font-weight:600;color:var(--navy);letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
-.card-head h2 .dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex:none}
-.card-head .chev{color:var(--muted);flex:none;transition:transform .18s}
+.card-head:hover{background:var(--tint-2)}
+.card-icon{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:var(--tint);color:var(--blue);border:1px solid #DBEAFE;
+}
+.card-head .head-text{min-width:0;flex:1}
+.card-head h2{margin:0;font-size:15.5px;font-weight:700;color:var(--navy);letter-spacing:-.01em;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.card-head .head-sub{margin:1px 0 0;font-size:12.5px;color:var(--muted);font-weight:400}
+.card-head .chev{
+  width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:var(--tint-2);border:1px solid var(--border);color:var(--muted);
+  transition:transform .2s;
+}
 .card.closed .card-head{border-bottom:0}
 .card.closed .chev{transform:rotate(-90deg)}
 .card.closed .card-body{display:none}
-.card-body{padding:6px 20px 20px}
+.card-body{padding:8px 22px 22px}
 
-/* Kelompok tiga bagian terbawah menyatu seperti aslinya */
 .card-group{border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;background:var(--card)}
 .card-group .card{border:0;border-radius:0;box-shadow:none}
 .card-group .card + .card{border-top:1px solid var(--border)}
 
+/* Kartu lampiran menonjol sebagai fitur utama */
+.card-lampiran{border-color:#BFDBFE;box-shadow:0 1px 2px rgba(22,58,95,.05),0 14px 36px rgba(37,99,235,.12)}
+.card-lampiran .card-head{background:linear-gradient(120deg,#EFF6FF,#FFFFFF 70%)}
+.card-lampiran .card-icon{background:linear-gradient(140deg,var(--navy),var(--blue));color:#fff;border-color:transparent}
+
 /* ===== Baris informasi ===== */
 .info-row{
-  display:grid;grid-template-columns:160px 18px minmax(0,1fr);align-items:center;
-  padding:10px 0;border-bottom:1px solid #F1F5F9;
+  display:grid;grid-template-columns:168px 18px minmax(0,1fr);align-items:center;
+  padding:11px 0;border-bottom:1px solid var(--row-line);
 }
 .info-row:last-child{border-bottom:0;padding-bottom:2px}
 .info-row .label{font-size:13.5px;color:var(--muted);font-weight:500}
-.info-row .colon{color:var(--muted);text-align:center}
-.info-row .value{font-size:14.5px;font-weight:500;overflow-wrap:anywhere}
-.badge{
-  display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;
-  font-size:12.5px;font-weight:600;line-height:1.5;
-}
-.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
-.badge-draft{background:#FEF3C7;color:#92400E}
-.badge-normal{background:#EFF6FF;color:var(--blue-dark)}
-.badge-plain{background:#F1F5F9;color:var(--text)}
-.badge-plain::before{background:#94A3B8}
+.info-row .colon{color:var(--faint);text-align:center}
+.info-row .value{font-size:14.5px;font-weight:500;overflow-wrap:anywhere;min-width:0}
+.lampiran-inline{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.lampiran-inline input{flex:1 1 180px;max-width:300px}
 
 /* ===== Kolom isian ===== */
-input[type="text"]{
-  width:100%;height:40px;padding:8px 12px;background:#fff;color:var(--text);
-  border:1px solid var(--border-strong);border-radius:8px;font-size:13.5px;
-  text-overflow:ellipsis;
+input[type="text"],select,textarea{
+  width:100%;background:#fff;color:var(--text);
+  border:1px solid var(--border-strong);border-radius:10px;font-size:13.5px;
   transition:border-color .15s,box-shadow .15s;
 }
-input[type="text"]:hover{border-color:#94A3B8}
-input[type="text"]:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.16)}
-.lampiran-box{
-  display:block;border:1px solid var(--border);border-radius:8px;
-  background:#F8FAFC;padding:12px;max-width:360px;
+input[type="text"],select{height:42px;padding:8px 13px}
+input[type="text"]{text-overflow:ellipsis}
+textarea{padding:11px 13px;line-height:1.65;resize:vertical;min-height:132px}
+input[type="text"]:hover,select:hover,textarea:hover{border-color:var(--faint)}
+input[type="text"]:focus,select:focus,textarea:focus{
+  outline:0;border-color:var(--blue);box-shadow:0 0 0 3.5px rgba(37,99,235,.16);
 }
-.lampiran-box input{max-width:240px}
+input.invalid,textarea.invalid{border-color:var(--danger);box-shadow:0 0 0 3.5px rgba(220,38,38,.14)}
 
-/* ===== Tabel ===== */
+/* ===== Tabel penerima / tembusan ===== */
 .table-scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse}
+table{width:100%;border-collapse:separate;border-spacing:0}
 thead th{
-  text-align:left;font-size:12px;font-weight:600;color:var(--muted);
-  letter-spacing:.04em;text-transform:uppercase;
+  text-align:left;font-size:11.5px;font-weight:700;color:var(--muted);
+  letter-spacing:.06em;text-transform:uppercase;
   padding:14px 12px 10px 0;border-bottom:1px solid var(--border-strong);white-space:nowrap;
 }
 thead th:last-child,tbody td:last-child{padding-right:0}
-tbody td{padding:8px 12px 8px 0;vertical-align:middle}
+tbody td{padding:9px 12px 9px 0;vertical-align:middle}
 tbody tr:last-child td{padding-bottom:2px}
 .col-person{width:38%}.col-code{width:28%}.col-display{width:34%}
-.empty-note{margin:0;padding:12px 0 2px;color:var(--muted);font-size:13.5px}
+.empty-note{margin:0;padding:14px 0 2px;color:var(--muted);font-size:13.5px}
 td.empty-cell{padding:0}
-td.empty-cell .empty-note{padding-top:14px}
+td.empty-cell .empty-note{padding-top:16px}
+.empty-box{
+  margin-top:14px;border:1.5px dashed var(--border-strong);border-radius:12px;
+  background:var(--tint-2);padding:18px;text-align:center;color:var(--muted);font-size:13.5px;
+}
+.empty-box strong{display:block;color:var(--navy);font-size:14px;margin-bottom:2px}
+
+/* ===== Generator lampiran ===== */
+.gen-form{padding-top:14px;display:flex;flex-direction:column;gap:14px}
+.gen-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.field .hint{font-size:12px;color:var(--muted);margin-top:5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips .chips-label{font-size:12.5px;color:var(--muted);font-weight:500}
+.chip{
+  border:1px solid var(--border-strong);background:#fff;color:var(--blue-dark);
+  border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:600;cursor:pointer;
+  transition:background .15s,border-color .15s;
+}
+.chip:hover{background:var(--tint);border-color:#93C5FD}
+.gen-actions{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border-top:1px solid var(--row-line);padding-top:16px;
+}
+.gen-actions p{margin:0;font-size:12.5px;color:var(--muted);max-width:420px}
+.btn-generate{min-height:46px;padding:11px 22px;font-size:14.5px;border-radius:12px}
+
+.lampiran-list{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.lampiran-list:empty{display:none}
+.lampiran-item{
+  border:1px solid var(--border);border-radius:13px;background:var(--tint-2);
+  padding:15px 17px;
+}
+.lampiran-item.fresh{border-color:#93C5FD;background:var(--tint)}
+.li-top{display:flex;align-items:flex-start;gap:13px}
+.li-icon{
+  width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:#fff;border:1px solid #DBEAFE;color:var(--blue);
+}
+.li-main{min-width:0;flex:1}
+.li-main h3{margin:0;font-size:14.5px;font-weight:700;color:var(--navy);overflow-wrap:anywhere}
+.li-meta{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.li-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.li-preview{margin-top:12px}
+.li-preview summary{
+  cursor:pointer;font-size:13px;font-weight:600;color:var(--blue-dark);
+  list-style:none;display:inline-flex;align-items:center;gap:6px;
+}
+.li-preview summary::-webkit-details-marker{display:none}
+.li-preview summary::after{content:"▾";font-size:11px;color:var(--muted)}
+.li-preview[open] summary::after{content:"▴"}
+.mini-paper{
+  margin-top:11px;background:#fff;border:1px solid var(--border);border-radius:10px;
+  padding:26px 30px;font-family:Georgia,"Times New Roman",serif;font-size:13.5px;line-height:1.75;color:#111827;
+  box-shadow:0 6px 20px rgba(22,58,95,.07);
+}
+.mini-paper h4{margin:0 0 4px;text-align:center;font-size:15px;letter-spacing:.14em}
+.mini-paper .mp-judul{margin:0 0 18px;text-align:center;font-weight:700}
+.mp-meta{display:grid;grid-template-columns:104px 14px minmax(0,1fr);row-gap:3px;margin-bottom:16px}
+.mp-meta .v{overflow-wrap:anywhere}
+.mp-isi{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.mp-sign{margin:34px 0 0}
 
 /* ===== Pemberitahuan kecil ===== */
 .toast{
-  position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:50;
+  position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:60;
   background:var(--navy);color:#fff;font-size:13.5px;font-weight:500;
-  padding:11px 18px;border-radius:9px;box-shadow:0 10px 28px rgba(22,58,95,.28);
+  padding:12px 19px;border-radius:11px;box-shadow:0 14px 34px rgba(22,58,95,.32);
   transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);text-align:center;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-@media (max-width:1020px){
-  .layout{grid-template-columns:1fr;padding:16px;gap:16px}
+/* ===== Layar lebih kecil: tumpuk, tanpa geser menyamping ===== */
+@media (max-width:1120px){
+  .layout{grid-template-columns:1fr;padding:20px;gap:20px}
   .paper-wrap{position:static}
-  .paper{min-height:0;padding:44px 36px 56px}
+  .paper{min-height:0;padding:52px 40px 30px}
 }
-@media (max-width:560px){
-  .topbar{min-height:56px;padding:8px 14px}
-  .topbar h1{font-size:16px}
-  .btn{padding:7px 10px;font-size:13px}
-  .layout{padding:12px;gap:12px}
-  .paper{padding:32px 22px 44px;font-size:13.5px}
-  .card-head{padding:12px 16px;min-height:48px}
-  .card-body{padding:4px 16px 16px}
-  .info-row{grid-template-columns:104px 14px minmax(0,1fr);padding:9px 0}
-  .letter-head{grid-template-columns:68px 12px minmax(0,1fr)}
-  .lampiran-box{max-width:none}
-  .lampiran-box input{max-width:none}
-  /* Tabel jadi bertumpuk di layar kecil agar kolom isian tetap lega */
+@media (max-width:640px){
+  .topbar{padding:10px 14px}
+  .brand p .brand-nomor{display:none}
+  .btn{padding:8px 11px;font-size:13px;min-height:38px}
+  .layout{padding:14px;gap:16px}
+  .paper{padding:40px 24px 26px}
+  .stamp{top:20px;right:20px}
+  .card-head{padding:14px 16px;min-height:60px}
+  .card-body{padding:6px 16px 18px}
+  .info-row{grid-template-columns:104px 14px minmax(0,1fr);padding:10px 0}
+  .letter-head{grid-template-columns:72px 13px minmax(0,1fr)}
+  .gen-grid{grid-template-columns:1fr}
+  .lampiran-inline input{max-width:none}
+  .mini-paper{padding:20px}
   .table-scroll{overflow-x:visible}
   thead{display:none}
   tbody tr{display:block;padding:12px 0 4px}
-  tbody tr + tr{border-top:1px solid #F1F5F9}
+  tbody tr + tr{border-top:1px solid var(--row-line)}
   tbody td{display:block;padding:0 0 10px}
   tbody tr:last-child td{padding-bottom:10px}
   tbody td::before{
     content:attr(data-label);display:block;margin-bottom:5px;
-    font-size:12px;font-weight:600;color:var(--muted);
-    letter-spacing:.04em;text-transform:uppercase;
+    font-size:11.5px;font-weight:700;color:var(--muted);
+    letter-spacing:.06em;text-transform:uppercase;
   }
   tbody td.empty-cell{padding:0}
   tbody td.empty-cell::before{content:none}
 }
 @media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
   *{transition:none!important}
 }
 @media print{
-  .topbar,.panel,.toast{display:none}
+  .topbar,.panel,.toast,.preview-bar{display:none}
   body{background:#fff}
   .layout{grid-template-columns:1fr;padding:0}
   .paper{box-shadow:none;border:0;min-height:0}
+  .paper::before,.stamp{display:none}
 }
 </style>
 </head>
 <body>
 
 <header class="topbar">
-  <h1>
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>
-    Dokumen
-  </h1>
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>
+    </span>
+    <div>
+      <h1>Dokumen</h1>
+      <p><span class="brand-nomor">C.Tel.[...]/DIT-11B10000/2026</span><span class="badge badge-draft badge-mini">draft</span></p>
+    </div>
+  </div>
   <div class="top-actions">
     <button type="button" class="btn" id="btnRiwayat" title="Lihat riwayat perubahan dokumen">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>
       Riwayat
     </button>
     <button type="button" class="btn btn-danger" id="btnHapus" title="Hapus dokumen ini">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
       Hapus
+    </button>
+    <button type="button" class="btn btn-primary" id="btnKeLampiran" title="Buat lampiran untuk surat ini">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+      Generate Lampiran
     </button>
   </div>
 </header>
@@ -226,22 +371,35 @@ td.empty-cell .empty-note{padding-top:14px}
 
   <!-- Pratinjau dokumen -->
   <section class="paper-wrap" aria-label="Pratinjau dokumen">
-    <article class="paper">
+    <div class="preview-bar">
+      <span class="pv-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        Pratinjau Surat
+      </span>
+      <span class="zoom" role="group" aria-label="Perbesar pratinjau">
+        <button type="button" id="zoomOut" aria-label="Perkecil pratinjau">−</button>
+        <span class="zoom-val" id="zoomVal">100%</span>
+        <button type="button" id="zoomIn" aria-label="Perbesar pratinjau">+</button>
+      </span>
+    </div>
+
+    <article class="paper" id="paper">
+      <span class="stamp" aria-hidden="true">DRAFT</span>
       <div class="letter-head">
         <span class="k">Nomor</span><span>:</span>
         <span class="v">C.Tel.[...]/DIT-11B10000/2026</span>
 
         <span class="k">Kepada</span><span>:</span>
         <span class="v">
-          <span class="sub">1. Sdr. EXECUTIVE GENERAL MANAGER INFORMATION TECHNOLOGY</span>
-          <span class="sub">2. Sdr. MANAGER FINANCE APPLICATION PLATFORM DEVELOPMENT</span>
+          <span class="sub" id="paperKepada1">1. Sdr. EXECUTIVE GENERAL MANAGER INFORMATION TECHNOLOGY</span>
+          <span class="sub" id="paperKepada2">2. Sdr. MANAGER FINANCE APPLICATION PLATFORM DEVELOPMENT</span>
         </span>
 
         <span class="k">Dari</span><span>:</span>
         <span class="v">&lt;--No Title--&gt;</span>
 
         <span class="k">Lampiran</span><span>:</span>
-        <span class="v">-</span>
+        <span class="v" id="paperLampiran">-</span>
 
         <span class="k">Perihal</span><span>:</span>
         <span class="v bold">&lt;--No Subject--&gt;</span>
@@ -255,6 +413,11 @@ td.empty-cell .empty-note{padding-top:14px}
         <span class="cc-title">Tembusan</span><br>
         -
       </div>
+
+      <div class="paper-foot">
+        <span>C.Tel.[...]/DIT-11B10000/2026</span>
+        <span class="pf-lampiran" id="paperFootLampiran">Lampiran: -</span>
+      </div>
     </article>
   </section>
 
@@ -263,8 +426,12 @@ td.empty-cell .empty-note{padding-top:14px}
 
     <section class="card" aria-label="Informasi dokumen">
       <button type="button" class="card-head" aria-expanded="true">
-        <h2><span class="dot" aria-hidden="true"></span>Informasi</h2>
-        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <span class="card-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>
+        <span class="head-text">
+          <h2>Informasi</h2>
+          <p class="head-sub">Data utama surat</p>
+        </span>
+        <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
       <div class="card-body">
         <div class="info-row">
@@ -293,10 +460,12 @@ td.empty-cell .empty-note{padding-top:14px}
         </div>
         <div class="info-row">
           <label class="label" for="lampiran">Lampiran</label><span class="colon">:</span>
-          <span class="value">
-            <span class="lampiran-box">
-              <input type="text" id="lampiran" value="-" aria-label="Lampiran">
-            </span>
+          <span class="value lampiran-inline">
+            <input type="text" id="lampiran" value="-" aria-label="Lampiran">
+            <button type="button" class="btn btn-sm" id="btnKeLampiran2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Buat Lampiran
+            </button>
           </span>
         </div>
       </div>
@@ -304,8 +473,12 @@ td.empty-cell .empty-note{padding-top:14px}
 
     <section class="card" aria-label="Penerima">
       <button type="button" class="card-head" aria-expanded="true">
-        <h2><span class="dot" aria-hidden="true"></span>Penerima</h2>
-        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <span class="card-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span class="head-text">
+          <h2>Penerima <span class="badge badge-count badge-mini">2 orang</span></h2>
+          <p class="head-sub">Tujuan surat, tampil di pratinjau</p>
+        </span>
+        <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
       <div class="card-body">
         <div class="table-scroll">
@@ -319,12 +492,12 @@ td.empty-cell .empty-note{padding-top:14px}
             </thead>
             <tbody>
               <tr>
-                <td data-label="Nama/Jabatan"><input type="text" value="EXECUTIVE GENERAL MANAGER INFORMATION TECHNOLOGY" title="EXECUTIVE GENERAL MANAGER INFORMATION TECHNOLOGY" aria-label="Nama atau jabatan penerima pertama"></td>
+                <td data-label="Nama/Jabatan"><input type="text" id="penerima1" value="EXECUTIVE GENERAL MANAGER INFORMATION TECHNOLOGY" title="EXECUTIVE GENERAL MANAGER INFORMATION TECHNOLOGY" aria-label="Nama atau jabatan penerima pertama"></td>
                 <td data-label="Kode"><input type="text" value="40294962" aria-label="Kode penerima pertama"></td>
                 <td data-label="Nama Tampilan"><input type="text" value="" aria-label="Nama tampilan penerima pertama"></td>
               </tr>
               <tr>
-                <td data-label="Nama/Jabatan"><input type="text" value="MANAGER FINANCE APPLICATION PLATFORM DEVELOPMENT" title="MANAGER FINANCE APPLICATION PLATFORM DEVELOPMENT" aria-label="Nama atau jabatan penerima kedua"></td>
+                <td data-label="Nama/Jabatan"><input type="text" id="penerima2" value="MANAGER FINANCE APPLICATION PLATFORM DEVELOPMENT" title="MANAGER FINANCE APPLICATION PLATFORM DEVELOPMENT" aria-label="Nama atau jabatan penerima kedua"></td>
                 <td data-label="Kode"><input type="text" value="40294992" aria-label="Kode penerima kedua"></td>
                 <td data-label="Nama Tampilan"><input type="text" value="" aria-label="Nama tampilan penerima kedua"></td>
               </tr>
@@ -336,8 +509,12 @@ td.empty-cell .empty-note{padding-top:14px}
 
     <section class="card" aria-label="Tembusan">
       <button type="button" class="card-head" aria-expanded="true">
-        <h2><span class="dot" aria-hidden="true"></span>Tembusan</h2>
-        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <span class="card-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+        <span class="head-text">
+          <h2>Tembusan</h2>
+          <p class="head-sub">Salinan surat untuk pihak lain</p>
+        </span>
+        <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
       <div class="card-body">
         <div class="table-scroll">
@@ -362,8 +539,12 @@ td.empty-cell .empty-note{padding-top:14px}
     <div class="card-group">
       <section class="card closed" aria-label="Pengirim">
         <button type="button" class="card-head" aria-expanded="false">
-          <h2><span class="dot" aria-hidden="true"></span>Pengirim</h2>
-          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <span class="card-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span>
+          <span class="head-text">
+            <h2>Pengirim</h2>
+            <p class="head-sub">Pihak yang mengirim surat</p>
+          </span>
+          <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
         <div class="card-body">
           <p class="empty-note">Belum ada data pengirim pada dokumen ini.</p>
@@ -372,24 +553,84 @@ td.empty-cell .empty-note{padding-top:14px}
 
       <section class="card closed" aria-label="Referensi">
         <button type="button" class="card-head" aria-expanded="false">
-          <h2><span class="dot" aria-hidden="true"></span>Referensi</h2>
-          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <span class="card-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+          <span class="head-text">
+            <h2>Referensi</h2>
+            <p class="head-sub">Dokumen rujukan terkait</p>
+          </span>
+          <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
         <div class="card-body">
           <p class="empty-note">Belum ada referensi pada dokumen ini.</p>
         </div>
       </section>
-
-      <section class="card closed" aria-label="Lampiran">
-        <button type="button" class="card-head" aria-expanded="false">
-          <h2><span class="dot" aria-hidden="true"></span>Lampiran</h2>
-          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="card-body">
-          <p class="empty-note">Belum ada berkas lampiran pada dokumen ini.</p>
-        </div>
-      </section>
     </div>
+
+    <!-- Lampiran: generate, terdaftar, dan bisa diunduh -->
+    <section class="card card-lampiran" id="kartuLampiran" aria-label="Lampiran">
+      <button type="button" class="card-head" aria-expanded="true" id="kepalaLampiran">
+        <span class="card-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></span>
+        <span class="head-text">
+          <h2>Lampiran <span class="badge badge-count badge-mini" id="lencanaLampiran">0 berkas</span></h2>
+          <p class="head-sub">Generate lampiran surat, lalu unduh sebagai Word atau teks</p>
+        </span>
+        <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
+      <div class="card-body">
+        <form class="gen-form" id="formLampiran" novalidate>
+          <div class="gen-grid">
+            <div class="field">
+              <label for="judulLampiran">Judul lampiran</label>
+              <input type="text" id="judulLampiran" value="Lampiran 1 — Dokumen Pendukung Surat">
+            </div>
+            <div class="field">
+              <label for="jenisLampiran">Jenis lampiran</label>
+              <select id="jenisLampiran">
+                <option>Dokumen Pendukung</option>
+                <option>Daftar / Tabel</option>
+                <option>Berita Acara</option>
+                <option>Daftar Hadir</option>
+                <option>Lainnya</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="chips" aria-label="Templat isi lampiran">
+            <span class="chips-label">Templat cepat:</span>
+            <button type="button" class="chip" data-templat="pendukung">Dokumen Pendukung</button>
+            <button type="button" class="chip" data-templat="daftar">Daftar / Tabel</button>
+            <button type="button" class="chip" data-templat="berita">Berita Acara</button>
+          </div>
+
+          <div class="field">
+            <label for="isiLampiran">Isi lampiran</label>
+            <textarea id="isiLampiran">Lampiran ini merupakan dokumen pendukung untuk surat Nomor C.Tel.[...]/DIT-11B10000/2026 tanggal 18 Desember 2026.
+
+Dokumen pendukung yang dilampirkan:
+1. ...
+2. ...
+3. ...
+
+Demikian lampiran ini dibuat untuk melengkapi surat tersebut.</textarea>
+            <p class="hint">Nomor surat, penerima, tanggal, composer, dan NIK otomatis tercantum di dokumen lampiran yang dibuat.</p>
+          </div>
+
+          <div class="gen-actions">
+            <p>Lampiran yang di-generate langsung terdaftar di bagian ini dan tertera pada baris Lampiran di surat.</p>
+            <button type="submit" class="btn btn-primary btn-generate" id="btnGenerate">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+              Generate Lampiran
+            </button>
+          </div>
+        </form>
+
+        <div class="empty-box" id="lampiranKosong">
+          <strong>Belum ada lampiran</strong>
+          Isi judul dan isi di atas, lalu klik Generate Lampiran.
+        </div>
+        <ul class="lampiran-list" id="daftarLampiran" aria-label="Daftar lampiran yang sudah dibuat"></ul>
+      </div>
+    </section>
 
   </div>
 </main>
@@ -397,7 +638,34 @@ td.empty-cell .empty-note{padding-top:14px}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-// Buka / tutup setiap bagian dengan mengeklik judulnya.
+// ===== Data surat (mengikuti dokumen asli) =====
+var SURAT = {
+  nomor: "C.Tel.[...]/DIT-11B10000/2026",
+  dari: "<--No Title-->",
+  perihal: "<--No Subject-->",
+  kotaTanggal: "Bandung, 18 Desember 2026",
+  composer: "ADHI PRASETIO/740049",
+  nik: "740049"
+};
+
+function penerimaSaatIni() {
+  return [
+    document.getElementById("penerima1").value.trim(),
+    document.getElementById("penerima2").value.trim()
+  ].filter(Boolean);
+}
+
+// ===== Pemberitahuan kecil =====
+var toast = document.getElementById("toast");
+var toastTimer = null;
+function tampilkanPesan(pesan) {
+  toast.textContent = pesan;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3400);
+}
+
+// ===== Buka / tutup setiap bagian =====
 document.querySelectorAll(".card-head").forEach(function (head) {
   head.addEventListener("click", function () {
     var card = head.closest(".card");
@@ -406,21 +674,284 @@ document.querySelectorAll(".card-head").forEach(function (head) {
   });
 });
 
-var toast = document.getElementById("toast");
-var toastTimer = null;
-function tampilkanPesan(pesan) {
-  toast.textContent = pesan;
-  toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3200);
-}
-
 document.getElementById("btnRiwayat").addEventListener("click", function () {
   tampilkanPesan("Riwayat perubahan dokumen akan ditampilkan di sini.");
 });
 document.getElementById("btnHapus").addEventListener("click", function () {
   tampilkanPesan("Dokumen berstatus draft. Penghapusan memerlukan konfirmasi terlebih dahulu.");
 });
+
+// ===== Lompat ke generator lampiran =====
+function keLampiran() {
+  var kartu = document.getElementById("kartuLampiran");
+  kartu.classList.remove("closed");
+  document.getElementById("kepalaLampiran").setAttribute("aria-expanded", "true");
+  kartu.scrollIntoView({ behavior: "smooth", block: "start" });
+  setTimeout(function () { document.getElementById("judulLampiran").focus({ preventScroll: true }); }, 450);
+}
+document.getElementById("btnKeLampiran").addEventListener("click", keLampiran);
+document.getElementById("btnKeLampiran2").addEventListener("click", keLampiran);
+
+// ===== Zoom pratinjau =====
+var zoom = 100;
+function terapkanZoom() {
+  document.getElementById("zoomVal").textContent = zoom + "%";
+  document.getElementById("paper").style.setProperty("--paper-font", (14.5 * zoom / 100) + "px");
+}
+document.getElementById("zoomIn").addEventListener("click", function () {
+  zoom = Math.min(140, zoom + 10); terapkanZoom();
+});
+document.getElementById("zoomOut").addEventListener("click", function () {
+  zoom = Math.max(80, zoom - 10); terapkanZoom();
+});
+
+// ===== Sinkron pratinjau: penerima & baris lampiran =====
+function sinkronPenerima() {
+  var p = penerimaSaatIni();
+  document.getElementById("paperKepada1").textContent = p[0] ? "1. Sdr. " + p[0] : "";
+  document.getElementById("paperKepada2").textContent = p[1] ? "2. Sdr. " + p[1] : "";
+}
+document.getElementById("penerima1").addEventListener("input", sinkronPenerima);
+document.getElementById("penerima2").addEventListener("input", sinkronPenerima);
+
+var inputLampiran = document.getElementById("lampiran");
+function sinkronBarisLampiran() {
+  var nilai = inputLampiran.value.trim() || "-";
+  document.getElementById("paperLampiran").textContent = nilai;
+  document.getElementById("paperFootLampiran").textContent = "Lampiran: " + nilai;
+}
+inputLampiran.addEventListener("input", sinkronBarisLampiran);
+
+// ===== Templat cepat isi lampiran =====
+var TEMPLAT = {
+  pendukung:
+    "Lampiran ini merupakan dokumen pendukung untuk surat Nomor " + SURAT.nomor + " tanggal 18 Desember 2026.\n\n" +
+    "Dokumen pendukung yang dilampirkan:\n1. ...\n2. ...\n3. ...\n\n" +
+    "Demikian lampiran ini dibuat untuk melengkapi surat tersebut.",
+  daftar:
+    "Daftar lampiran surat Nomor " + SURAT.nomor + ":\n\n" +
+    "No. | Nama Dokumen | Keterangan\n" +
+    "1.  | ...          | ...\n" +
+    "2.  | ...          | ...\n" +
+    "3.  | ...          | ...",
+  berita:
+    "Pada hari ini, 18 Desember 2026, bertempat di Bandung, telah dibuat berita acara sebagai lampiran surat Nomor " + SURAT.nomor + ".\n\n" +
+    "Uraian:\n...\n\n" +
+    "Demikian berita acara ini dibuat untuk dipergunakan sebagaimana mestinya."
+};
+document.querySelectorAll(".chip[data-templat]").forEach(function (chip) {
+  chip.addEventListener("click", function () {
+    document.getElementById("isiLampiran").value = TEMPLAT[chip.getAttribute("data-templat")];
+    document.getElementById("isiLampiran").classList.remove("invalid");
+    tampilkanPesan("Templat " + chip.textContent.trim() + " dimasukkan. Tinggal sesuaikan isinya.");
+  });
+});
+
+// ===== Generate lampiran =====
+var daftarLampiran = [];
+var nomorUrut = 0;
+
+function escapeHtml(teks) {
+  return teks.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+             .replace(/"/g, "&quot;");
+}
+function slugNamaBerkas(judul) {
+  var slug = judul.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return (slug || "lampiran-surat").slice(0, 60);
+}
+function formatUkuran(bytes) {
+  if (bytes < 1024) return bytes + " B";
+  return (bytes / 1024).toFixed(1).replace(".", ",") + " KB";
+}
+
+function isiDokumenWord(item) {
+  var penerima = penerimaSaatIni().map(function (nama, i) {
+    return (i + 1) + ". Sdr. " + escapeHtml(nama);
+  }).join("<br>");
+  var isi = escapeHtml(item.isi).replace(/\n/g, "<br>");
+  return "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'>" +
+    "<head><meta charset='utf-8'><title>" + escapeHtml(item.judul) + "</title>" +
+    "<style>body{font-family:Georgia,'Times New Roman',serif;font-size:12pt;line-height:1.7;color:#111}" +
+    "h1{text-align:center;font-size:15pt;letter-spacing:3px;margin:0 0 4pt}" +
+    "h2{text-align:center;font-size:12.5pt;margin:0 0 22pt}" +
+    "table{border-collapse:collapse;margin-bottom:18pt}td{vertical-align:top;padding:1.5pt 0}" +
+    ".k{width:110pt}.c{width:16pt;text-align:center}.isi{white-space:normal}.sign{margin-top:42pt}</style></head><body>" +
+    "<h1>LAMPIRAN</h1><h2>" + escapeHtml(item.judul) + "</h2>" +
+    "<table>" +
+    "<tr><td class='k'>Nomor Surat</td><td class='c'>:</td><td>" + escapeHtml(SURAT.nomor) + "</td></tr>" +
+    "<tr><td class='k'>Kepada</td><td class='c'>:</td><td>" + penerima + "</td></tr>" +
+    "<tr><td class='k'>Dari</td><td class='c'>:</td><td>" + escapeHtml(SURAT.dari) + "</td></tr>" +
+    "<tr><td class='k'>Perihal</td><td class='c'>:</td><td>" + escapeHtml(SURAT.perihal) + "</td></tr>" +
+    "<tr><td class='k'>Jenis Lampiran</td><td class='c'>:</td><td>" + escapeHtml(item.jenis) + "</td></tr>" +
+    "<tr><td class='k'>Composer</td><td class='c'>:</td><td>" + escapeHtml(SURAT.composer) + "</td></tr>" +
+    "</table>" +
+    "<p class='isi'>" + isi + "</p>" +
+    "<p class='sign'>" + escapeHtml(SURAT.kotaTanggal) + "<br><br><br>NIK. " + escapeHtml(SURAT.nik) + "</p>" +
+    "</body></html>";
+}
+
+function isiDokumenTeks(item) {
+  var penerima = penerimaSaatIni().map(function (nama, i) {
+    return "               " + (i + 1) + ". Sdr. " + nama;
+  }).join("\n");
+  return "LAMPIRAN\n" + item.judul + "\n" + "=".repeat(Math.min(item.judul.length, 60)) + "\n\n" +
+    "Nomor Surat    : " + SURAT.nomor + "\n" +
+    "Kepada         :\n" + penerima + "\n" +
+    "Dari           : " + SURAT.dari + "\n" +
+    "Perihal        : " + SURAT.perihal + "\n" +
+    "Jenis Lampiran : " + item.jenis + "\n" +
+    "Composer       : " + SURAT.composer + "\n\n" +
+    item.isi + "\n\n" +
+    SURAT.kotaTanggal + "\n\n\nNIK. " + SURAT.nik + "\n";
+}
+
+function unduhBerkas(namaBerkas, isi, tipe) {
+  var blob = new Blob(["\ufeff" + isi], { type: tipe });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = namaBerkas;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  return blob.size;
+}
+
+function perbaruiStatusLampiran() {
+  var n = daftarLampiran.length;
+  document.getElementById("lencanaLampiran").textContent = n + " berkas";
+  document.getElementById("lampiranKosong").style.display = n ? "none" : "";
+  inputLampiran.value = n ? n + " berkas" : "-";
+  sinkronBarisLampiran();
+}
+
+function buatElemen(tag, kelas, teks) {
+  var el = document.createElement(tag);
+  if (kelas) el.className = kelas;
+  if (teks != null) el.textContent = teks;
+  return el;
+}
+
+function renderDaftarLampiran(idBaru) {
+  var ul = document.getElementById("daftarLampiran");
+  ul.innerHTML = "";
+  daftarLampiran.forEach(function (item) {
+    var li = buatElemen("li", "lampiran-item" + (item.id === idBaru ? " fresh" : ""));
+
+    var top = buatElemen("div", "li-top");
+    var ikon = buatElemen("span", "li-icon");
+    ikon.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>';
+    var main = buatElemen("div", "li-main");
+    main.appendChild(buatElemen("h3", null, item.judul));
+    main.appendChild(buatElemen("p", "li-meta",
+      item.jenis + " · " + item.namaBerkas + " · " + formatUkuran(item.ukuran) + " · dibuat " + item.waktu));
+    top.appendChild(ikon);
+    top.appendChild(main);
+    li.appendChild(top);
+
+    var aksi = buatElemen("div", "li-actions");
+    var btnWord = buatElemen("button", "btn btn-primary btn-sm", "Unduh Word (.doc)");
+    btnWord.type = "button";
+    btnWord.addEventListener("click", function () {
+      unduhBerkas(item.namaBerkas, isiDokumenWord(item), "application/msword");
+      tampilkanPesan("Mengunduh " + item.namaBerkas);
+    });
+    var btnTeks = buatElemen("button", "btn btn-sm", "Unduh Teks (.txt)");
+    btnTeks.type = "button";
+    btnTeks.addEventListener("click", function () {
+      var nama = slugNamaBerkas(item.judul) + ".txt";
+      unduhBerkas(nama, isiDokumenTeks(item), "text/plain;charset=utf-8");
+      tampilkanPesan("Mengunduh " + nama);
+    });
+    var btnHapus = buatElemen("button", "btn btn-danger btn-sm", "Hapus");
+    btnHapus.type = "button";
+    btnHapus.addEventListener("click", function () {
+      daftarLampiran = daftarLampiran.filter(function (x) { return x.id !== item.id; });
+      renderDaftarLampiran(null);
+      perbaruiStatusLampiran();
+      tampilkanPesan("Lampiran \"" + item.judul + "\" dihapus dari daftar.");
+    });
+    aksi.appendChild(btnWord);
+    aksi.appendChild(btnTeks);
+    aksi.appendChild(btnHapus);
+    li.appendChild(aksi);
+
+    var details = buatElemen("details", "li-preview");
+    if (item.id === idBaru) details.open = true;
+    details.appendChild(buatElemen("summary", null, "Lihat pratinjau lampiran"));
+    var mini = buatElemen("div", "mini-paper");
+    mini.appendChild(buatElemen("h4", null, "LAMPIRAN"));
+    mini.appendChild(buatElemen("p", "mp-judul", item.judul));
+    var meta = buatElemen("div", "mp-meta");
+    function barisMeta(kunci, nilai) {
+      meta.appendChild(buatElemen("span", null, kunci));
+      meta.appendChild(buatElemen("span", null, ":"));
+      meta.appendChild(buatElemen("span", "v", nilai));
+    }
+    barisMeta("Nomor Surat", SURAT.nomor);
+    barisMeta("Kepada", penerimaSaatIni().map(function (nama, i) {
+      return (i + 1) + ". Sdr. " + nama;
+    }).join("  "));
+    barisMeta("Dari", SURAT.dari);
+    barisMeta("Perihal", SURAT.perihal);
+    barisMeta("Composer", SURAT.composer);
+    mini.appendChild(meta);
+    mini.appendChild(buatElemen("p", "mp-isi", item.isi));
+    mini.appendChild(buatElemen("p", "mp-sign", SURAT.kotaTanggal + "\n\nNIK. " + SURAT.nik));
+    mini.querySelector(".mp-sign").style.whiteSpace = "pre-wrap";
+    details.appendChild(mini);
+    li.appendChild(details);
+
+    ul.appendChild(li);
+  });
+}
+
+document.getElementById("formLampiran").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var judulEl = document.getElementById("judulLampiran");
+  var isiEl = document.getElementById("isiLampiran");
+  var judul = judulEl.value.trim();
+  var isi = isiEl.value.trim();
+  judulEl.classList.toggle("invalid", !judul);
+  isiEl.classList.toggle("invalid", !isi);
+  if (!judul || !isi) {
+    tampilkanPesan("Judul dan isi lampiran wajib diisi dulu.");
+    (judul ? isiEl : judulEl).focus();
+    return;
+  }
+
+  nomorUrut += 1;
+  var item = {
+    id: nomorUrut,
+    judul: judul,
+    jenis: document.getElementById("jenisLampiran").value,
+    isi: isi,
+    namaBerkas: slugNamaBerkas(judul) + ".doc",
+    waktu: new Date().toLocaleString("id-ID", {
+      day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"
+    }).replace(/\./g, ":")
+  };
+  item.ukuran = new Blob(["\ufeff" + isiDokumenWord(item)], { type: "application/msword" }).size;
+
+  daftarLampiran.push(item);
+  renderDaftarLampiran(item.id);
+  perbaruiStatusLampiran();
+
+  // Siapkan judul berikutnya agar bisa generate lagi dengan cepat.
+  judulEl.value = "Lampiran " + (daftarLampiran.length + 1) + " — Dokumen Pendukung Surat";
+  tampilkanPesan("Lampiran berhasil dibuat dan terdaftar. Klik Unduh Word untuk mengunduhnya.");
+  var itemBaru = document.querySelector(".lampiran-item.fresh");
+  if (itemBaru) itemBaru.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+
+["judulLampiran", "isiLampiran"].forEach(function (id) {
+  document.getElementById(id).addEventListener("input", function () {
+    this.classList.remove("invalid");
+  });
+});
+
+perbaruiStatusLampiran();
 </script>
 </body>
 </html>
